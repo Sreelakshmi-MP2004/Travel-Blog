@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nomadic Matt Navbar</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome (for social icons)
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"> -->
+
+    <!-- font awsome -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+
+    <style>
+        /* Custom styling */
+        .navbar-custom {
+            background-color: #000;
+            padding: 0.5rem 1rem;
+        }
+
+        .navbar-custom .navbar-brand {
+            color: white;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar-custom .navbar-brand span {
+            color: #9acd32;
+            /* green hiker */
+            font-size: 1.5rem;
+            margin-right: 5px;
+        }
+
+        .navbar-custom .nav-link {
+            color: white !important;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin: 0 5px;
+            transition: color 0.3s ease;
+        }
+
+        .navbar-custom .nav-link:hover {
+            color: #0000CD !important;
+            /* Medium Blue */
+        }
+
+        .social-icons a {
+            color: white;
+            margin: 0 5px;
+            font-size: 1.1rem;
+        }
+
+        .search-box input {
+            border-radius: 5px;
+            border: none;
+            padding: 5px 10px;
+        }
+
+        .search-box button {
+            background: none;
+            border: none;
+            color: black;
+        }
+
+        .banner {
+            background: url('https://media.nomadicmatt.com/siteimages/2024/nomadic-matt-wecome.jpg') no-repeat center center/cover;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding: 60px 15px;
+        }
+
+        .banner::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            /* overlay */
+        }
+
+        .banner .container {
+            z-index: 2;
+            max-width: 650px;
+            color: white;
+            /* limit text width */
+        }
+
+        .search-bar {
+            max-width: 500px;
+        }
+
+
+        .newsletter {
+            background-color: #0056A3;
+            /* Blue background */
+            padding: 5px 5px;
+        }
+
+        .newsletter h3 {
+            font-weight: bold;
+        }
+
+        .btn-subscribe {
+            background-color: #9acd32;
+            /* Green button */
+            color: #000;
+            font-weight: bold;
+            border: none;
+            transition: 0.3s;
+        }
+
+        .btn-subscribe:hover {
+            background-color: #7fbf2f;
+            color: #fff;
+        }
+
+        .planning h2 {
+            font-size: 2rem;
+        }
+
+        .card {
+            border: none;
+            overflow: hidden;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+        }
+
+        .card-img {
+            height: 250px;
+            object-fit: cover;
+            opacity: 0.85;
+        }
+
+        .card-img-overlay h4 {
+            text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.7);
+        }
+
+        .about h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .about p {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .about ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .about ul li a {
+            text-decoration: none;
+            color: #007bff;
+            transition: color 0.3s ease;
+        }
+
+        .about ul li a:hover {
+            color: #040e1a;
+        }
+
+        .container6 {
+            padding: 20px;
+            
+          
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #000;
+        }
+
+        .section-text {
+            font-size: 1.1rem;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .cta-button {
+            background-color: #3791a6;
+            color: white;
+            font-weight: bold;
+            padding: 10px 20px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 8px;
+            transition: background-color 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .cta-button:hover {
+            background-color: #2c7485;
+        }
+
+        .profile-img {
+            width: 100%;
+            border-radius: 5px;
+        }
+
+        .container1 {
+            font-family: Arial, sans-serif;
+            background-color: #fff;
+            padding-top: 40px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 40px;
+        }
+
+        .card-img {
+            max-width: 100%;
+            height: auto;
+            margin-bottom: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .card-img:hover {
+            transform: scale(1.05);
+        }
+
+        .card-title {
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: #007bff;
+        }
+
+        .card-subtext {
+            font-size: 0.95rem;
+            color: #333;
+        }
+
+        .card-column {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .container2 {
+            font-family: Arial, sans-serif;
+            background-color: #fff;
+            padding: 40px;
+        }
+
+        .section-title {
+            font-weight: 700;
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+        }
+
+        .book-title {
+            color: #1a9fc4;
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .book-description p {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .book-description a {
+            color: #1a9fc4;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .book-description a:hover {
+            text-decoration: underline;
+        }
+
+        .book-image {
+            max-width: 100%;
+            height: 200px;
+        }
+
+        .container3 {
+            font-family: Arial, sans-serif;
+            background-color: #fff;
+            padding: 40px;
+        }
+
+        .book-title {
+            color: #1a9fc4;
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .book-section p {
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .book-section a {
+            color: #1a9fc4;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .book-section a:hover {
+            text-decoration: underline;
+        }
+
+        .book-image {
+            max-width: 100%;
+            height: 400px;
+        }
+
+        @media (max-width: 767.98px) {
+            .text-md-start {
+                text-align: center !important;
+            }
+        }
+
+        .container4 {
+            font-family: Arial, sans-serif;
+            background-color: #fff;
+            padding: 40px 20px;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .section-description {
+            font-size: 1rem;
+            max-width: 900px;
+            margin: 0 auto 40px;
+            text-align: center;
+            line-height: 1.7;
+        }
+
+        .guidebook-img {
+            max-width: 100%;
+            height: auto;
+            transition: transform 0.3s ease;
+            border-radius: 4px;
+        }
+
+        .guidebook-img:hover {
+            transform: scale(1.05);
+        }
+
+        .book-col {
+            margin-bottom: 30px;
+        }
+
+        .container5 {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f2f5f6;
+        }
+
+        .starter-kit-section {
+            padding: 60px 20px;
+            background-color: #e9eff1;
+        }
+
+        .starter-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .starter-description {
+            font-size: 1rem;
+            margin: 20px 0;
+            line-height: 1.7;
+        }
+
+        .form-control {
+            margin-bottom: 15px;
+            height: 48px;
+            font-size: 1rem;
+        }
+
+        .submit-btn {
+            background-color: #a3c742;
+            color: white;
+            font-weight: bold;
+            width: 100%;
+            padding: 12px;
+            border: none;
+            transition: background-color 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background-color: #8cb62e;
+        }
+
+        .starter-image {
+            width: 1200px;
+            height: 400px;
+        }
+
+        .image-stack {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 768px) {
+            .starter-title {
+                text-align: center;
+            }
+
+            .starter-description {
+                text-align: center;
+            }
+
+            .image-stack {
+                justify-content: center;
+            }
+        }
+
+    .footer {
+      background-color: #3b91b4;
+      color: white;
+      padding: 50px 0 20px 0;
+    }
+
+    .footer h6 {
+      font-weight: bold;
+      border-bottom: 1px dotted white;
+      margin-bottom: 15px;
+      padding-bottom: 5px;
+    }
+
+    .footer a {
+      color: white;
+      text-decoration: none;
+      display: block;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    .footer .social-icons a {
+      font-size: 1.3rem;
+      margin-right: 15px;
+      color: white;
+    }
+
+    .footer .search-box {
+      max-width: 200px;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      margin-top: 30px;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      .footer .col-md-2,
+      .footer .col-md-4 {
+        margin-bottom: 30px;
+      }
+    }
+    </style>
+</head>
+
+<body>
+
+    <!-- Top Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container-fluid">
+            <!-- Brand -->
+            <a class="navbar-brand" href="#">
+                <span><i class="fas fa-hiking"></i></span> NOMADIC MATT
+            </a>
+
+            <!-- Right Section: Social + Search -->
+            <div class="d-flex align-items-center">
+                <div class="social-icons d-none d-md-flex">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-telegram"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                </div>
+                <form class="d-flex ms-3 search-box">
+                    <input class="form-control" type="search" placeholder="Search ...">
+                    <button type="submit"><i class="fas fa-search"></i></button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Bottom Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom">
+        <div class="container-fluid justify-content-center">
+            <div class="navbar-nav">
+                <a class="nav-link" href="#">About</a>
+                <a class="nav-link" href="#">Blog</a>
+                <a class="nav-link" href="#">Start Here</a>
+                <a class="nav-link" href="#">Destinations</a>
+                <a class="nav-link" href="#">Booking Resources</a>
+                <a class="nav-link" href="#">Books</a>
+                <a class="nav-link" href="#">Courses</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Banner Section -->
+    <!-- Banner Section -->
+    <section class="banner">
+        <div class="container">
+            <h1>Travel smarter, cheaper, longer</h1>
+            <h4">Where do you want to go?</h4>
+
+            <!-- Search Box -->
+            <div class="search-bar ms-auto">
+                <input type="text" class="form-control form-control-lg" placeholder="Find your destination">
+            </div>
+
+            <!-- Popular Searches -->
+            <p class="text-white mt-3">
+                <strong>Popular Searches:</strong> Southeast Asia, Europe, travel hacking, insurance, Paris
+            </p>
+        </div>
+    </section>
+
+
+    <!-- Newsletter Section -->
+    <section class="newsletter">
+        <div class="container text-center">
+            <h3 class="text-white mb-4">GET MY BEST TIPS SENT STRAIGHT TO YOU!</h3>
+
+            <form class="row g-3 justify-content-center">
+                <div class="col-md-3">
+                    <input type="text" class="form-control form-control-lg" placeholder="First Name">
+                </div>
+                <div class="col-md-4">
+                    <input type="email" class="form-control form-control-lg" placeholder="Email Address">
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-lg btn-subscribe w-100">SEND ME TIPS</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Planning Section -->
+    <section class="planning py-5">
+        <div class="container text-center">
+            <h2 class="fw-bold mb-5">Start Planning Your Trip</h2>
+
+            <div class="row g-4">
+                <!-- Card 1 -->
+                <div class="col-md-4">
+                    <div class="card bg-dark text-white">
+                        <img src="https://www.nomadicmatt.com/wp-content/uploads/2024/05/get-inspired.jpg"
+                            class="card-img" alt="Getting Inspired">
+                        <div class="card-img-overlay d-flex justify-content-center align-items-center">
+                            <h4 class="fw-bold">Getting Inspired</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="col-md-4">
+                    <div class="card bg-dark text-white">
+                        <img src="https://www.nomadicmatt.com/wp-content/uploads/2024/05/save-for-a-trip.jpg"
+                            class="card-img" alt="How to Save For a Trip">
+                        <div class="card-img-overlay d-flex justify-content-center align-items-center">
+                            <h4 class="fw-bold">How to Save For a Trip</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="col-md-4">
+                    <div class="card bg-dark text-white">
+                        <img src="https://www.nomadicmatt.com/wp-content/uploads/2024/05/plan-your-trip.jpg"
+                            class="card-img" alt="How to Plan Your Trip">
+                        <div class="card-img-overlay d-flex justify-content-center align-items-center">
+                            <h4 class="fw-bold">How to Plan Your Trip</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="col-md-4">
+                    <div class="card bg-dark text-white">
+                        <img src="https://www.nomadicmatt.com/wp-content/uploads/2024/05/the-right-gear.jpg"
+                            class="card-img" alt="Getting the Right Gear">
+                        <div class="card-img-overlay d-flex justify-content-center align-items-center">
+                            <h4 class="fw-bold">Getting the Right Gear</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="col-md-4">
+                    <div class="card bg-dark text-white">
+                        <img src="https://www.nomadicmatt.com/wp-content/uploads/2024/05/cheap-airfare.jpg"
+                            class="card-img" alt="Finding Cheap Airfare">
+                        <div class="card-img-overlay d-flex justify-content-center align-items-center">
+                            <h4 class="fw-bold">Finding Cheap Airfare</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="col-md-4">
+                    <div class="card bg-dark text-white">
+                        <img src="https://www.nomadicmatt.com/wp-content/uploads/2024/05/accommodation.jpg"
+                            class="card-img" alt="Finding Accommodation">
+                        <div class="card-img-overlay d-flex justify-content-center align-items-center">
+                            <h4 class="fw-bold">Finding Accommodation</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 7 -->
+                <div class="col-md-4">
+                    <div class="card bg-dark text-white">
+                        <img src="https://www.nomadicmatt.com/wp-content/uploads/2024/05/on-the-road.jpg"
+                            class="card-img" alt="Finding Cheap Airfare">
+                        <div class="card-img-overlay d-flex justify-content-center align-items-center">
+                            <h4 class="fw-bold">Life On The Road</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 8 -->
+                <div class="col-md-4">
+                    <div class="card bg-dark text-white">
+                        <img src="https://www.nomadicmatt.com/wp-content/uploads/2024/05/solo-remale.jpg"
+                            class="card-img" alt="Finding Cheap Airfare">
+                        <div class="card-img-overlay d-flex justify-content-center align-items-center">
+                            <h4 class="fw-bold">Solo Female Travel</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 9 -->
+                <div class="col-md-4">
+                    <div class="card bg-dark text-white">
+                        <img src="https://www.nomadicmatt.com/wp-content/uploads/2024/05/family-and-senior.jpg"
+                            class="card-img" alt="Finding Cheap Airfare">
+                        <div class="card-img-overlay d-flex justify-content-center align-items-center">
+                            <h4 class="fw-bold">Family & Senior Travel</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog & Links Section -->
+    <section class="about py-5 bg-light">
+        <div class="container">
+            <div class="row align-items-start">
+
+                <!-- Left Column -->
+                <div class="col-md-6 mb-4">
+                    <h3 class="fw-bold">Hello! I'm Nomadic Matt!</h3>
+                    <img src="https://media.nomadicmatt.com/siteimages/matt-home.jpg" alt="Nomadic Matt"
+                        class="img-fluid rounded mb-3">
+                    <p>
+                        Welcome! Every day I wake up with one goal in mind:
+                        <strong>“How can I help other people travel better for less?”</strong>
+                        My mission is to help you realize your travel dreams by providing budget-friendly,
+                        smart, and informed travel tips.
+                    </p>
+                    <p>
+                        Since 2008, I’ve helped tens of millions of people save money, travel more,
+                        and have a more authentic experience in the destinations they visit.
+                        Everything I teach you here, I do myself.
+                    </p>
+                    <a href="#" class="text-primary fw-bold">Learn more about my story >>></a>
+                </div>
+
+                <!-- Right Column -->
+                <div class="col-md-6">
+                    <h5 class="fw-bold">Top Articles</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#">How to Find Cheap Accommodation</a></li>
+                        <li><a href="#">10 Steps for Planning a Trip</a></li>
+                        <li><a href="#">My Ultimate Packing Guide</a></li>
+                        <li><a href="#">Travel Tips for New Travelers</a></li>
+                        <li><a href="#">My Favorite Hostels</a></li>
+                        <li><a href="#">How to Save for a Trip</a></li>
+                        <li><a href="#">The Best Travel Credit Cards</a></li>
+                        <li><a href="#">Travel Scams to Avoid</a></li>
+                        <li><a href="#">Working While Traveling Overseas</a></li>
+                    </ul>
+
+                    <h6 class="fw-bold mt-4">My Advice Has Been Featured In:</h6>
+                    <div class="d-flex flex-wrap align-items-center gap-3 mt-2">
+                        <img src="https://media.nomadicmatt.com/siteimages/Featured%20Graphic-Seen-In.png" alt="logo"
+                            height="180">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container6">
+        <div class="row align-items-center">
+            <!-- Image Column -->
+            <div class="col-md-5 mb-4 mb-md-0">
+                <img src="https://media.nomadicmatt.com/siteimages/fav-travel-companies.jpg" alt="Travel Writer"
+                    class="profile-img">
+            </div>
+
+            <!-- Text Column -->
+            <div class="col-md-7">
+                <h2 class="section-title">My Favorite Travel Companies</h2>
+                <p class="section-text">
+                    As a travel writer, I try everything to make sure you don’t get scammed. Over the years, I’ve tried
+                    hundreds of companies during my travels. Some have been great, some have been awful. If you want the
+                    best companies to use when planning your trips, use my list of vetted and reliable favorites. I use
+                    all these companies when I am booking and planning my own trips so you know they’re good!
+                </p>
+                <button class="cta-button">CLICK HERE TO CHECK THEM OUT</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container1">
+        <!-- Title -->
+        <div class="text-center mb-4">
+            <img src="https://staging.nomadicmatt.biz/wp-content/themes/nomadicmatt/images/blog_divider_735x40_@2x.png"
+                alt="Globe Icon" width="30" class="mb-2">
+            <h2 class="section-title">Favorite Cards of the Month</h2>
+        </div>
+
+        <!-- Cards Row -->
+        <div class="row">
+            <!-- Card 1 -->
+            <div class="col-md-3 col-sm-6 card-column">
+                <img src="https://cdn.prodstatic.com/shared/images/cards/500x315/dd86a450-5d32-11ed-b47c-bfbb560b1ab3.webp"
+                    alt="Amex Business Platinum" class="card-img">
+                <div class="card-title">The Business Platinum Card®<br>from American Express</div>
+                <div class="card-subtext">150k Bonus Points</div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="col-md-3 col-sm-6 card-column">
+                <img src="https://cdn.prodstatic.com/shared/images/cards/500x315/63d553f0-6f95-11ef-a563-59edc36555ba.png"
+                    alt="Capital One Venture" class="card-img">
+                <div class="card-title">Capital One Venture Rewards<br>Credit Card</div>
+                <div class="card-subtext">75k Bonus Miles</div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="col-md-3 col-sm-6 card-column">
+                <img src="https://media.nomadicmatt.com/2023/biltcardresized.png" alt="Bilt Mastercard"
+                    class="card-img">
+                <div class="card-title">Bilt Mastercard®</div>
+                <div class="card-subtext">No Bonus Listed</div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="col-md-3 col-sm-6 card-column">
+                <img src="https://cdn.prodstatic.com/shared/images/cards/500x315/cc05f9c0-9d21-11ef-b446-e915717332bb.png"
+                    alt="Amex Gold Card" class="card-img">
+                <div class="card-title">American Express® Gold Card</div>
+                <div class="card-subtext">100k Bonus Points</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container2">
+        <!-- Section Title -->
+        <h2 class="text-center section-title">Books & Destination Guides</h2>
+
+        <!-- Book Section -->
+        <div class="row align-items-center">
+            <!-- Book Image -->
+            <div class="col-md-4 text-center mb-4 mb-md-0">
+                <img src="https://media.nomadicmatt.com/bookimages/HowtoTraveltheWorldon75aDay.jpg"
+                    alt="How to Travel the World on $75 a Day" class="book-image">
+            </div>
+
+            <!-- Book Description -->
+            <div class="col-md-8 book-description">
+                <div class="book-title">How to Travel the World on $75 a Day</div>
+                <p>
+                    Want to travel more for less? Pick up a copy of my <em>New York Times</em> bestselling guide
+                    to budget travel and never overpay for travel again! With this book, you’ll get an
+                    easy-to-follow step-by-step guide to planning a trip on a budget. And, with super
+                    detailed sections to regions around the globe, you’ll be able to navigate every region
+                    around the world like a pro!
+                </p>
+                <p>
+                    This book takes all the knowledge from this website and puts it all into one place
+                    with even <strong>more</strong> details and resources! And it’s not just for long-term travelers
+                    either.
+                    The tactics and strategies you’ll learn apply to a trip of any length of time!
+                </p>
+                <p>
+                    <a href="#">Find out more and pick up a copy today!</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container3 book-section">
+        <div class="row align-items-center">
+            <!-- Book Description -->
+            <div class="col-md-8 text-md-start text-center">
+                <div class="book-title">Ten Years a Nomad: A Traveler’s Journey Home</div>
+                <p>
+                    The book is a memoir of my ten years backpacking the world and the lessons I
+                    learned along the way. It follows the arc of a trip around the globe: getting the bug,
+                    the planning, setting off, the highs, the lows, the friendships made, the relationships
+                    forged (and lost), and the emotions you feel when it’s all over.
+                </p>
+                <p>
+                    Unlike my previous books, this is not a “how to” guide but a collection of insights,
+                    advice, and stories from the road meant to convey the experience of what it’s like to
+                    quit your job, follow the road not taken, and travel the world trying to discover who
+                    you are and what the world has to offer. It is my opus on travel meant to inspire you
+                    to pursue your travel dreams.
+                </p>
+                <p>
+                    <a href="#">Find out more and pick up a copy today!</a>
+                </p>
+            </div>
+
+            <!-- Book Image -->
+            <div class="col-md-4 text-center mt-4 mt-md-0">
+                <img src="https://media.nomadicmatt.com/siteimages/Cover-Ten-Years-A-Nomad.jpg"
+                    alt="Ten Years a Nomad Book Cover" class="book-image">
+            </div>
+        </div>
+    </div>
+
+    <div class="container4">
+        <!-- Title and Description -->
+        <div class="section-title">Destination Guidebooks</div>
+        <div class="section-description">
+            I’ve written a few destination guidebooks that will help you travel cheaper, better, and smarter.
+            Unlike other guidebooks, these are specifically written for budget travelers! They contain detailed tips,
+            advice, and insider information so you can get off the beaten path, away from the crowds, and save money
+            when you travel. Straight to the point, no fluff.
+        </div>
+
+        <!-- Books Row -->
+        <div class="row justify-content-center text-center">
+            <div class="col-6 col-sm-4 col-md-2 book-col">
+                <img src="https://media.nomadicmatt.com/bookimages/ultimate_points_miles_cover_small.jpg"
+                    alt="Points & Miles" class="guidebook-img">
+            </div>
+            <div class="col-6 col-sm-4 col-md-2 book-col">
+                <img src="https://media.nomadicmatt.com/GuideBookCovers/NM_Guide_to_Paris_Flat.jpg" alt="Paris"
+                    class="guidebook-img">
+            </div>
+            <div class="col-6 col-sm-4 col-md-2 book-col">
+                <img src="https://media.nomadicmatt.com/GuideBookCovers/NM_Guide_to_NYC_Flat.jpg" alt="New York City"
+                    class="guidebook-img">
+            </div>
+            <div class="col-6 col-sm-4 col-md-2 book-col">
+                <img src="https://media.nomadicmatt.com/siteimages/home/NM_Guide_to_Iceland_Flat.jpg" alt="Iceland"
+                    class="guidebook-img">
+            </div>
+            <div class="col-6 col-sm-4 col-md-2 book-col">
+                <img src="https://media.nomadicmatt.com/GuideBookCovers/NM_Guide_to_Thailand_Flat.jpg" alt="Thailand"
+                    class="guidebook-img">
+            </div>
+            <div class="col-6 col-sm-4 col-md-2 book-col">
+                <img src="https://media.nomadicmatt.com/GuideBookCovers/NM_Guide_to_Europe_Flat.jpg"
+                    alt="Backpacking Europe" class="guidebook-img">
+            </div>
+        </div>
+    </div>
+
+    <section class="starter-kit-section">
+        <div class="container5">
+            <div class="row align-items-center">
+                <!-- Text and Form -->
+                <div class="col-md-6 mb-5 mb-md-0">
+                    <div class="starter-title">GET YOUR <strong>FREE TRAVEL STARTER KIT</strong></div>
+                    <p class="starter-description">
+                        Enter your email to get step-by-step planning checklists, free guides, and a ton of other
+                        money-saving tips so you can plan your trip like a pro!
+                    </p>
+                    <form>
+                        <input type="text" class="form-control" placeholder="First Name">
+                        <input type="email" class="form-control" placeholder="Email Address">
+                        <button type="submit" class="submit-btn">SEND ME TIPS!</button>
+                    </form>
+                </div>
+
+                <!-- Image Stack -->
+                <div class="col-md-6 image-stack">
+                    <img src="https://media.nomadicmatt.com/siteimages/Book_Covers.png" alt="General Packing List"
+                        class="starter-image" style="max-width: 30%;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row">
+        <!-- About Us -->
+        <div class="col-md-2 col-6">
+          <h6>ABOUT US</h6>
+          <a href="#">About Matt</a>
+          <a href="#">Contact Me</a>
+          <a href="#">Terms of Use</a>
+          <a href="#">Privacy Policy</a>
+        </div>
+
+        <!-- Travel Tips -->
+        <div class="col-md-2 col-6">
+          <h6>TRAVEL TIPS</h6>
+          <a href="#">Start Here</a>
+          <a href="#">Travel Blog</a>
+          <a href="#">Destination Guides</a>
+          <a href="#">Favorite Hostels</a>
+          <a href="#">Favorite Hotels</a>
+          <a href="#">Favorite Neighborhoods</a>
+          <a href="#">Favorite Walking Tours</a>
+        </div>
+
+        <!-- Book Your Trip -->
+        <div class="col-md-2 col-6">
+          <h6>BOOK YOUR TRIP</h6>
+          <a href="#">Get Accommodation</a>
+          <a href="#">Get Flights</a>
+          <a href="#">Get Travel Insurance</a>
+          <a href="#">Get Travel Credit Cards</a>
+          <a href="#">My Favorite Companies</a>
+        </div>
+
+        <!-- Books and Courses -->
+        <div class="col-md-2 col-6">
+          <h6>BOOKS AND COURSES</h6>
+          <a href="#">Ten Years a Nomad</a>
+          <a href="#">How To Travel The World</a>
+          <a href="#">Destination Guidebooks</a>
+          <a href="#">Blogging Mentorship</a>
+        </div>
+
+        <!-- Follow + Search -->
+        <div class="col-md-4 col-12">
+          <h6>FOLLOW ME ON THE WEB</h6>
+          <div class="social-icons mb-3">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+          </div>
+
+          <h6>SEARCH</h6>
+          <input
+            type="text"
+            class="form-control search-box"
+            placeholder="Search the site here..."
+          />
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        Copyright © 2025 Nomadic Matt's Travel Site
+      </div>
+    </div>
+  </footer>
+
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
